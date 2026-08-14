@@ -21,3 +21,44 @@ Register 1 confirms last NEC Reading.  When NEC Age = 0xFF, a NEC Frame has not 
 
 Register 2 confirms the last transmit instructions.  When the Retransmission Count = 0, the Code will request 3 transmissions with 1 second delay between transmissions.
 
+All 4 pins of the SAO connector can be directly connected to the Arduino Uno.  No addition connections are required.
+
+```
+SAO Header
++---------------------------+
+|  [ 3V3 ] [ SDA ] [ NC  ]  |
+|  [ GND ] [ SCL ] [ NC  ]  |
++---------------------------+
+  (2x3 Pin Header Layout)
+
+
+
+      Arduino Uno                     +-----+
+         +----[PWR]-------------------| USB |--+
+         |                            +-----+  |
+         |         GND/RST2  [ ][ ]            |
+         |       MOSI2/SCK2  [ ][ ]  A5/SCL[X] |   C5 
+         |          5V/MISO2 [ ][ ]  A4/SDA[X] |   C4 
+         |                             AREF[ ] |
+         |                              GND[ ] |
+         | [ ]N/C                    SCK/13[ ] |   B5
+         | [ ]IOREF                 MISO/12[ ] |   .
+         | [ ]RST                   MOSI/11[ ]~|   .
+         | [X]3V3    +---+               10[ ]~|   .
+         | [ ]5v    -| A |-               9[ ]~|   .
+         | [X]GND   -| R |-               8[ ] |   B0
+         | [ ]GND   -| D |-                    |
+         | [ ]Vin   -| U |-               7[ ] |   D7
+         |          -| I |-               6[ ]~|   .
+         | [ ]A0    -| N |-               5[ ]~|   .
+         | [ ]A1    -| O |-               4[ ] |   .
+         | [ ]A2     +---+           INT1/3[ ]~|   .
+         | [ ]A3                     INT0/2[ ] |   .
+         | [ ]A4/SDA  RST SCK MISO     TX>1[ ] |   .
+         | [ ]A5/SCL  [ ] [ ] [ ]      RX<0[ ] |   D0
+         |            [ ] [ ] [ ]              |
+         |  UNO_R3    GND MOSI 5V  ____________/
+          \_______________________/
+		  
+		  http://busyducks.com/ascii-art-arduinos
+```
